@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="styles.css?v=21">
+<link rel="stylesheet" href="styles.css?v=22">
 </head>
 <body>
 <div class="glow" aria-hidden="true"></div>
@@ -127,6 +127,14 @@
           </div>
         </div>
         <div class="field">
+          <span class="fl">عدد المقاطع <small>Shorts</small></span>
+          <div class="seg" id="parts-chips">
+            <button data-parts="1" class="on">مقطع واحد<small>One</small></button>
+            <button data-parts="2">مقطعين<small>Two</small></button>
+            <button data-parts="3">تلاتة<small>Three</small></button>
+          </div>
+        </div>
+        <div class="field">
           <span class="fl">طول الناتج <small>Length</small><b id="len-val" class="fv">90s</b></span>
           <div class="seg" id="len-chips">
             <button data-len="30">30 ثانية<small>30s</small></button>
@@ -179,6 +187,6 @@
 </main>
 
 <script src="https://accounts.google.com/gsi/client" async defer></script>
-<script src="app.js?v=26" defer></script>
+<script src="app.js?v=27" defer></script>
 </body>
 </html>

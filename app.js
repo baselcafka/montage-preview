@@ -18,7 +18,7 @@ const STEPS = [
 
 const $ = (id) => document.getElementById(id);
 const state = {
-  palette: 'brand', audio: 'normal', len: 90, asr: 'small', bg: '',
+  palette: 'brand', audio: 'normal', len: 90, asr: 'small', bg: '', parts: 1,
   busy: false, token: null, job: null,
 };
 let tokenClient = null;
@@ -97,6 +97,7 @@ function options() {
     asr: state.asr,
     bg: state.bg,
     reframe: $('o-reframe').checked,
+    parts: Number(state.parts) || 1,
     max_seconds: state.len,
     thumb_text: $('o-thumb').value.trim(),
   };
@@ -149,20 +150,39 @@ function statChips(entry) {
   return out.length ? `<div class="stats">${out.join('')}</div>` : '';
 }
 function resultHtml(entry) {
-  const v = (entry.files || []).find((f) => f.kind === 'video');
+  const vs = (entry.files || []).filter((f) => f.kind === 'video');
   const t = (entry.files || []).find((f) => f.kind === 'thumb');
-  if (!v) return '';
-  const dl = `https://drive.google.com/uc?export=download&id=${v.id}`;
-  return `
+  if (!vs.length) return '';
+  const head = `
     <div class="preview noimg" id="pv">
       <img id="pv-img" alt="آخر فريم من الفيديو" hidden>
       <span class="badge">جاهز · Ready</span>
-    </div>
+    </div>`;
+  if (vs.length === 1) {
+    const v = vs[0];
+    const dl = `https://drive.google.com/uc?export=download&id=${v.id}`;
+    return `${head}
     <a class="dl" href="${dl}" target="_blank" rel="noopener">⤓ حمّل الفيديو · Download</a>
     <div class="sub-links">
       <a href="https://drive.google.com/file/d/${v.id}/view" target="_blank" rel="noopener">شوفه في درايف</a>
       ${t ? `<a href="https://drive.google.com/file/d/${t.id}/view" target="_blank" rel="noopener">الثمبنيل</a>` : ''}
     </div>
+    ${statChips(entry)}
+    <p class="hint">${ago(entry.finished)}</p>`;
+  }
+  const rows = vs.map((v, i) => {
+    const label = (v.name || '').replace(/\s*-\s*cut\.mp4$/i, '') || `مقطع ${i + 1}`;
+    return `<div class="short-row">
+      <span class="s-name"><b>${i + 1}</b> ${label}</span>
+      <span class="s-links">
+        <a href="https://drive.google.com/uc?export=download&id=${v.id}" target="_blank" rel="noopener">حمّل</a>
+        <a href="https://drive.google.com/file/d/${v.id}/view" target="_blank" rel="noopener">شوف</a>
+      </span>
+    </div>`;
+  }).join('');
+  return `${head}
+    <p class="hint">${vs.length} مقاطع جاهزة · ${vs.length} shorts ready</p>
+    <div class="shorts">${rows}</div>
     ${statChips(entry)}
     <p class="hint">${ago(entry.finished)}</p>`;
 }
@@ -367,6 +387,7 @@ function wire() {
   seg('style-chips', 'style', 'style');
   seg('audio-chips', 'audio', 'audio');
   seg('bg-chips', 'bg', 'bg');
+  seg('parts-chips', 'parts', 'parts', (v) => Number(v));
   seg('asr-chips', 'asr', 'asr');
   seg('len-chips', 'len', 'len', (v) => Number(v));
   const lenLabel = () => {
