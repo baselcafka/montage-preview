@@ -100,6 +100,7 @@ function options() {
     parts: Number(state.parts) || 1,
     stabilise: $('o-stab').checked,
     music: $('o-music').checked,
+    translate: $('o-translate').checked,
     speed: Number(state.speed) || 1,
     max_seconds: state.len,
     thumb_text: $('o-thumb').value.trim(),
