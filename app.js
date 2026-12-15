@@ -177,6 +177,7 @@ function resultHtml(entry) {
   const rows = vs.map((v, i) => {
     const label = (v.name || '').replace(/\s*-\s*cut\.mp4$/i, '') || `مقطع ${i + 1}`;
     return `<div class="short-row">
+      <img class="s-thumb" data-id="${v.id}" alt="" hidden>
       <span class="s-name"><b>${i + 1}</b> ${label}</span>
       <span class="s-links">
         <a href="https://drive.google.com/uc?export=download&id=${v.id}" target="_blank" rel="noopener">حمّل</a>
@@ -197,12 +198,45 @@ function emptyHtml() {
     <small>اضغط «ارفع فيديو» فوق واختار فيديو من موبايلك.<br>No videos yet — tap Upload and pick one.</small>
   </div>`;
 }
-async function loadPreview(thumbId) {
+async function driveThumb(id, w) {
+  try {
+    const r = await fetch(`https://www.googleapis.com/drive/v3/files/${id}?fields=thumbnailLink`,
+      { headers: { Authorization: 'Bearer ' + state.token } });
+    if (!r.ok) return '';
+    const j = await r.json();
+    if (!j.thumbnailLink) return '';
+    return j.thumbnailLink.replace(/=s\d+(-\w+)?$/, `=s${w || 480}`);
+  } catch (e) { return ''; }
+}
+async function hydrateThumbs() {
+  const imgs = [...document.querySelectorAll('img.s-thumb')];
+  for (const img of imgs) {
+    const id = img.dataset.id;
+    if (!id) continue;
+    const url = await driveThumb(id, 160);
+    if (!url) continue;
+    img.onload = () => { img.hidden = false; };
+    img.src = url;
+  }
+}
+async function loadPreview(file) {
+  const thumbId = file && (file.kind === 'thumb' ? file.id : null);
+  if (!thumbId && file && file.kind === 'video') {
+    const box = document.getElementById('pv');
+    const img = document.getElementById('pv-img');
+    if (!box || !img) return;
+    const url = await driveThumb(file.id, 720);
+    if (!url) return;
+    img.onload = () => { img.hidden = false; box.classList.remove('noimg'); };
+    img.src = url;
+    return;
+  }
+  const thumbIdOld = thumbId;
   const box = document.getElementById('pv');
   const img = document.getElementById('pv-img');
   if (!box || !img || !state.token) return;
   try {
-    const r = await fetch(`https://www.googleapis.com/drive/v3/files/${thumbId}?alt=media`,
+    const r = await fetch(`https://www.googleapis.com/drive/v3/files/${thumbIdOld}?alt=media`,
       { headers: { Authorization: 'Bearer ' + state.token } });
     if (!r.ok) return;
     const blob = await r.blob();
@@ -218,7 +252,8 @@ function renderResult(job) {
   if (entry && (entry.files || []).length) {
     const t = (entry.files || []).find((f) => f.kind === 'thumb') ||
               (entry.files || []).find((f) => f.kind === 'video');
-    if (t) loadPreview(t.id);
+    if (t) loadPreview(t);
+    hydrateThumbs();
   }
   const past = (job.history || []).filter((h) => h && h.finished &&
     !(entry && h.finished === entry.finished));
