@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08080A">
+<title>مونتاج · Montage — محرر فيديو تلقائي</title>
+<meta name="description" content="ارفع فيديو، وطلع ريل رأسي متقطع بكابشن متحرك وزوم وجرافيكس. مجاني بالكامل.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="styles.css?v=21">
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+
+<header class="bar">
+  <div class="brand">
+    <span class="mark" aria-hidden="true">م</span>
+    <span class="names"><b>مونتاج</b><small>MONTAGE</small></span>
+  </div>
+  <div class="bar-right">
+    <span id="live" class="live idle"><i></i><span id="live-txt">جاهز · Ready</span></span>
+    <button id="install" class="icon-btn" hidden aria-label="تثبيت التطبيق">⤓</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ============ upload ============ -->
+  <section class="card hero-card" id="upload-card">
+    <div class="pickwrap" id="pickwrap">
+      <button id="add" class="pick">
+        <span class="pick-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor"
+               stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>
+          </svg>
+        </span>
+        <span class="pick-txt">
+          <b id="add-ar">ارفع فيديو</b>
+          <small id="add-en">Upload a video</small>
+        </span>
+      </button>
+      <input id="file" type="file" accept="video/*" aria-label="اختار فيديو · Choose a video">
+    </div>
+
+    <p class="pick-hint" id="auth-hint">بيقص السكوت، بينضّف الصوت، ويحط ترجمة عربي — كله لوحده.</p>
+
+    <div id="up-wrap" class="up-wrap hidden">
+      <div class="up-row">
+        <span class="up-name" id="up-name"></span>
+        <span class="up-pct mono" id="up-pct">0%</span>
+      </div>
+      <div class="rail"><div id="up-fill" class="rail-fill"></div></div>
+    </div>
+    <p id="up-note" class="note"></p>
+
+    <button id="opts-toggle" class="disclosure">
+      <span>إعدادات التحرير <small>Editing settings</small></span>
+      <span id="opts-arrow" class="chev">▾</span>
+    </button>
+
+    <div id="opts" class="opts hidden">
+
+      <div class="group">
+        <div class="gt">القص <span>Cut</span></div>
+        <label class="row-line">
+          <span class="lbl"><b>قص ذكي</b><small>يشيل السكوت وتكرار الكلام · Smart cut</small></span>
+          <span class="switch"><input type="checkbox" id="o-cut" checked><i></i></span>
+        </label>
+        
+        <label class="row-line">
+          <span class="lbl"><b>الكلام المحشو</b><small>امم ومم · Fillers</small></span>
+          <span class="switch"><input type="checkbox" id="o-fillers"><i></i></span>
+        </label>
+        <label class="row-line">
+          <span class="lbl"><b>تأطير ذكي</b><small>الكاميرا تلحق بالوش · Smart frame</small></span>
+          <span class="switch"><input type="checkbox" id="o-reframe" checked><i></i></span>
+        </label>
+      </div>
+
+      <div class="group">
+        <div class="gt">الصوت <span>Audio</span></div>
+        <label class="row-line">
+          <span class="lbl"><b>تنقية الصوت</b><small>تشيل الدوشة · Noise removal</small></span>
+          <span class="switch"><input type="checkbox" id="o-clean" checked><i></i></span>
+        </label>
+        <div class="field">
+          <span class="fl">قوة التنقية <small>Cleanup strength</small></span>
+          <div class="seg" id="audio-chips">
+            <button data-audio="soft">ناعم<small>Soft</small></button>
+            <button data-audio="normal">متوازن<small>Balanced</small></button>
+            <button data-audio="strong">قوي<small>Strong</small></button>
+          </div>
+        </div>
+        <div class="field">
+          
+        </div>
+        <label class="row-line">
+          <span class="lbl"><b>تأطير ذكي</b><small>الكاميرا تلحق بالوش · Smart frame</small></span>
+          <span class="switch"><input type="checkbox" id="o-reframe" checked><i></i></span>
+        </label>
+      </div>
+
+      <div class="group">
+        <div class="gt">الثمبنيل <span>Thumbnail</span></div>
+        <div class="field">
+          <span class="fl">الكلام على الصورة <small>Headline text</small></span>
+          <input type="text" id="o-thumb" placeholder="مثال: الحكاية اللي مكنتش متوقعها" maxlength="60">
+          <p class="hint">ده نص بيتكتب على الصورة، مش صورة مولّدة · Text drawn on the frame, not a generated image.</p>
+        </div>
+      
+        <div class="field">
+          <span class="fl">الخلفية <small>Background</small></span>
+          <div class="seg" id="bg-chips">
+            <button data-bg="" class="on">زي ما هي<small>Original</small></button>
+            <button data-bg="blur">مموّهة<small>Soft</small></button>
+            <button data-bg="dark">غامقة<small>Dark</small></button>
+          </div>
+        </div>
+        <div class="field">
+          <span class="fl">دقة الكلام <small>Speech</small></span>
+          <div class="seg" id="asr-chips">
+            <button data-asr="small" class="on">أسرع<small>Fast</small></button>
+            <button data-asr="medium">أدق<small>Sharp</small></button>
+          </div>
+        </div>
+        <div class="field">
+          <span class="fl">طول الناتج <small>Length</small><b id="len-val" class="fv">90s</b></span>
+          <div class="seg" id="len-chips">
+            <button data-len="30">30 ثانية<small>30s</small></button>
+            <button data-len="60">دقيقة<small>60s</small></button>
+            <button data-len="90" class="on">دقيقة ونص<small>90s</small></button>
+          </div>
+        </div></div>
+
+    </div>
+  </section>
+
+  <!-- ============ live job ============ -->
+  <section class="card job-card" id="job-card" hidden>
+    <div class="job-head">
+      <span id="state" class="live idle"><i></i><span id="state-txt">جاهز · Ready</span></span>
+      <span id="elapsed" class="timer mono"></span>
+    </div>
+    <div id="job-name" class="jobname"></div>
+    <div class="stage">
+      <div class="stage-line">
+        <span id="stage-ar" class="stage-ar"></span>
+        <span id="stage-en" class="stage-en"></span>
+      </div>
+      <div class="rail seg-rail" id="stage-rail"></div>
+      <div class="stage-count mono" id="stage-count"></div>
+    </div>
+    <div class="steps" id="steps"></div>
+    <p id="job-note" class="note"></p>
+  </section>
+
+  <!-- ============ result ============ -->
+  <section class="card" id="result-card">
+    <div class="card-head">
+      <span class="ct">آخر فيديو <span>Latest</span></span>
+      <button id="refresh" class="ghost tiny">تحديث · Refresh</button>
+    </div>
+    <div id="result" class="result"></div>
+  </section>
+
+  <!-- ============ history ============ -->
+  <section class="card" id="history-card" hidden>
+    <div class="card-head"><span class="ct">قبل كده <span>History</span></span></div>
+    <div id="history" class="history"></div>
+  </section>
+
+  <footer class="foot">
+    <span>باسل كافكا · Basel Kafka</span>
+    <span>مونتاج</span>
+  </footer>
+</main>
+
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script src="app.js?v=26" defer></script>
+</body>
+</html>

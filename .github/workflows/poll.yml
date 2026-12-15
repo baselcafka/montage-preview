@@ -1,0 +1,29 @@
+name: jantem-poll
+
+on:
+  workflow_dispatch:   # manual only: jantem-watch (engine repo) is the automatic trigger
+
+permissions:
+  contents: read
+
+concurrency:
+  group: jantem-poll
+  cancel-in-progress: false
+
+jobs:
+  poll:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: check the Drive inbox and dispatch
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+          INBOX_FOLDER_ID: ${{ secrets.INBOX_FOLDER_ID }}
+          GH_TOKEN: ${{ secrets.ENGINE_TOKEN }}
+        run: python scripts/poll.py
