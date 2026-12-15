@@ -98,6 +98,7 @@ function options() {
     bg: state.bg,
     reframe: $('o-reframe').checked,
     parts: Number(state.parts) || 1,
+    stabilise: $('o-stab').checked,
     speed: Number(state.speed) || 1,
     max_seconds: state.len,
     thumb_text: $('o-thumb').value.trim(),
