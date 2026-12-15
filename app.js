@@ -465,8 +465,8 @@ function parseCommand(text) {
     const sp = m ? m[1] : '1.5';
     if (clickSeg('speed-chips', 'speed', sp)) did.push('سرعة ' + sp + '× · speed');
   }
-  const partsM = t.match(/(\d+)\s*(ريل|مقطع|short|part|جزء)/) ||
-                 t.match(/(?:ريلز|reels|shorts)\D{0,8}(\d+)/);
+  const partsM = t.match(/(\d+)\s*(ريل|مقاطع|مقطع|short|part|جزء)/) ||
+                 t.match(/(?:ريلز|reels|shorts)\D{0,8}(\d+)(?!\.\d)/);
   if (partsM) {
     if (clickSeg('parts-chips', 'parts', partsM[1])) did.push(partsM[1] + ' مقاطع · ' + partsM[1] + ' shorts');
   } else if (/ريلز|reels|shorts/.test(t)) {
