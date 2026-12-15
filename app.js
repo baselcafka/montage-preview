@@ -476,7 +476,8 @@ function parseCommand(text) {
   if (lenM) {
     let secs = Number(lenM[1]);
     if (/دقيق|min/.test(lenM[2])) secs *= 60;
-    const pick = [30, 60, 90].reduce((a, b) => (Math.abs(b - secs) < Math.abs(a - secs) ? b : a));
+    const opts = [30, 60, 90];
+    const pick = opts.find((v) => v >= secs) || 90;
     if (clickSeg('len-chips', 'len', pick)) did.push(pick + ' ثانية · ' + pick + 's');
   }
   if (/سكات|صمت|silence|قص ذكي|smart cut/.test(t)) {
