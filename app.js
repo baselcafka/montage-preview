@@ -101,6 +101,7 @@ function options() {
     stabilise: $('o-stab').checked,
     music: $('o-music').checked,
     translate: $('o-translate').checked,
+    flash: $('o-flash') ? $('o-flash').checked : false,
     speed: Number(state.speed) || 1,
     max_seconds: state.len,
     thumb_text: $('o-thumb').value.trim(),
@@ -455,6 +456,9 @@ function parseCommand(text) {
     if (clickSeg('bg-chips', 'bg', 'pixel')) did.push('خلفية مربعات · pixel bg');
   } else if (/بلور|blur|خلفيه/.test(t)) {
     if (clickSeg('bg-chips', 'bg', 'blur')) did.push('خلفية مموّهة · blur bg');
+  }
+  if (/وميض|فلاش|flash/.test(t)) {
+    if (setSwitch('o-flash', true)) did.push('وميض عند القطع · flash');
   }
   if (/امم|filler|تمتمه/.test(t)) {
     if (setSwitch('o-fillers', true)) did.push('الكلام المحشو · fillers');
