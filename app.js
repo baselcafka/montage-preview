@@ -451,7 +451,9 @@ function parseCommand(text) {
   if (/زوم|zoom|وجه|رفريم|reframe/.test(t)) {
     if (setSwitch('o-reframe', true)) did.push('متابعة الوجه · face follow');
   }
-  if (/بلور|blur|خلفيه/.test(t)) {
+  if (/بيكسل|مربعات|pixel/.test(t)) {
+    if (clickSeg('bg-chips', 'bg', 'pixel')) did.push('خلفية مربعات · pixel bg');
+  } else if (/بلور|blur|خلفيه/.test(t)) {
     if (clickSeg('bg-chips', 'bg', 'blur')) did.push('خلفية مموّهة · blur bg');
   }
   if (/امم|filler|تمتمه/.test(t)) {
