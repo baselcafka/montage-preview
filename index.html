@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="styles.css?v=24">
+<link rel="stylesheet" href="styles.css?v=25">
 </head>
 <body>
 <div class="glow" aria-hidden="true"></div>
@@ -43,6 +43,13 @@
         </span>
       </button>
       <input id="file" type="file" accept="video/*" aria-label="اختار فيديو · Choose a video">
+    </div>
+
+    <div class="cmd">
+      <input id="cmd-in" type="text" autocomplete="off"
+             placeholder="اكتب التعديل بسطر واحد · describe the edit in one line">
+      <button id="cmd-go" type="button">نفّذ · Apply</button>
+      <div id="cmd-out" class="cmd-out" hidden></div>
     </div>
 
     <p class="pick-hint" id="auth-hint">بيقص السكوت، بينضّف الصوت، ويحط ترجمة عربي — كله لوحده.</p>
@@ -203,6 +210,6 @@
 </main>
 
 <script src="https://accounts.google.com/gsi/client" async defer></script>
-<script src="app.js?v=33" defer></script>
+<script src="app.js?v=34" defer></script>
 </body>
 </html>

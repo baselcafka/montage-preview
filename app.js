@@ -410,12 +410,112 @@ function seg(id, attr, key, cast) {
   });
 }
 
+
+/* ---------------- one-line command box ---------------- */
+const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
+function normCmd(s) {
+  let t = String(s || '').toLowerCase().replace(/\u0640/g, '');
+  t = t.replace(/[٠-٩]/g, (d) => String(AR_DIGITS.indexOf(d)));
+  t = t.replace(/[إأآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه');
+  return t;
+}
+function clickSeg(boxId, attr, val) {
+  const box = document.getElementById(boxId);
+  if (!box) return false;
+  const chip = Array.from(box.querySelectorAll('[data-' + attr + ']'))
+    .find((c) => String(c.dataset[attr]) === String(val));
+  if (!chip) return false;
+  chip.click();
+  return true;
+}
+function setSwitch(id, want) {
+  const el = $(id);
+  if (!el || el.checked === want) return false;
+  el.checked = want;
+  return true;
+}
+function parseCommand(text) {
+  const t = normCmd(text);
+  const did = [];
+  const noMusic = /بدون موسيق|من غير موسيق|no music/.test(t);
+  if (/موسيق|مزيك|music|ايقاع|beat/.test(t)) {
+    if (noMusic) { if (setSwitch('o-music', false)) did.push('بدون موسيقى · no music'); }
+    else if (setSwitch('o-music', true)) did.push('موسيقى · music');
+  }
+  if (/ترجم|انجليزي|english|translate/.test(t)) {
+    if (setSwitch('o-translate', true)) did.push('سطر إنجليزي · English line');
+  }
+  if (/ثبت|ثبات|اهتزاز|stabil/.test(t)) {
+    if (setSwitch('o-stab', true)) did.push('تثبيت · stabilise');
+  }
+  if (/زوم|zoom|وجه|رفريم|reframe/.test(t)) {
+    if (setSwitch('o-reframe', true)) did.push('متابعة الوجه · face follow');
+  }
+  if (/بلور|blur|خلفيه/.test(t)) {
+    if (clickSeg('bg-chips', 'bg', 'blur')) did.push('خلفية مموّهة · blur bg');
+  }
+  if (/امم|filler|تمتمه/.test(t)) {
+    if (setSwitch('o-fillers', true)) did.push('الكلام المحشو · fillers');
+  }
+  if (/تنقيه|صوت|audio|clean/.test(t) && !/بدون صوت|no audio/.test(t)) {
+    if (clickSeg('audio-chips', 'audio', 'strong')) did.push('تنقية الصوت · clean audio');
+  }
+  if (/اسرع|faster|سرعه|speed|سريع/.test(t)) {
+    const m = t.match(/(1\.25|1\.5)/);
+    const sp = m ? m[1] : '1.5';
+    if (clickSeg('speed-chips', 'speed', sp)) did.push('سرعة ' + sp + '× · speed');
+  }
+  const partsM = t.match(/(\d+)\s*(ريل|مقطع|short|part|جزء)/) ||
+                 t.match(/(?:ريلز|reels|shorts)\D{0,8}(\d+)/);
+  if (partsM) {
+    if (clickSeg('parts-chips', 'parts', partsM[1])) did.push(partsM[1] + ' مقاطع · ' + partsM[1] + ' shorts');
+  } else if (/ريلز|reels|shorts/.test(t)) {
+    if (clickSeg('parts-chips', 'parts', '3')) did.push('٣ مقاطع · 3 shorts');
+  }
+  const lenM = t.match(/(\d+)\s*(ثانيه|ثواني|sec|s\b|دقيقه|minute|min)/);
+  if (lenM) {
+    let secs = Number(lenM[1]);
+    if (/دقيق|min/.test(lenM[2])) secs *= 60;
+    const pick = [30, 60, 90].reduce((a, b) => (Math.abs(b - secs) < Math.abs(a - secs) ? b : a));
+    if (clickSeg('len-chips', 'len', pick)) did.push(pick + ' ثانية · ' + pick + 's');
+  }
+  if (/سكات|صمت|silence|قص ذكي|smart cut/.test(t)) {
+    if (setSwitch('o-cut', true)) did.push('قص السكوت · smart cut');
+  }
+  return did;
+}
+function wireCommand() {
+  const input = $('cmd-in');
+  const go = $('cmd-go');
+  const out = $('cmd-out');
+  if (!input || !go || !out) return;
+  const run = () => {
+    const text = input.value.trim();
+    if (!text) return;
+    const did = parseCommand(text);
+    out.hidden = false;
+    if (did.length) {
+      out.innerHTML = 'فهمت: <b>' + did.join(' · ') + '</b>';
+      const opts = $('opts');
+      if (opts && opts.classList.contains('hidden')) {
+        const tgl = $('opts-toggle');
+        if (tgl) tgl.click();
+      }
+    } else {
+      out.innerHTML = 'مش فاهم الجملة دي. جرّب مثلًا: «موسيقى و٣٠ ثانية و٣ مقاطع» · try: "music, 30 seconds, 3 shorts"';
+    }
+  };
+  go.addEventListener('click', run);
+  input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); run(); } });
+}
+
 function wire() {
   $('add').addEventListener('click', () => {
     if (!state.token) { pendingPick = true; connect(); return; }
     $('file').click();
   });
   $('file').onchange = onPick;
+  wireCommand();
   $('refresh').onclick = refresh;
   $('opts-toggle').onclick = () => {
     const o = $('opts');
