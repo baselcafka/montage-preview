@@ -102,6 +102,7 @@ function options() {
     music: $('o-music').checked,
     translate: $('o-translate').checked,
     flash: $('o-flash') ? $('o-flash').checked : false,
+    popout: $('o-popout') ? $('o-popout').checked : false,
     speed: Number(state.speed) || 1,
     max_seconds: state.len,
     thumb_text: $('o-thumb').value.trim(),
@@ -456,6 +457,9 @@ function parseCommand(text) {
     if (clickSeg('bg-chips', 'bg', 'pixel')) did.push('خلفية مربعات · pixel bg');
   } else if (/بلور|blur|خلفيه/.test(t)) {
     if (clickSeg('bg-chips', 'bg', 'blur')) did.push('خلفية مموّهة · blur bg');
+  }
+  if (/بوب|pop ?out|popout|كارت|card/.test(t)) {
+    if (setSwitch('o-popout', true)) did.push('بوب أوت · pop out');
   }
   if (/وميض|فلاش|flash/.test(t)) {
     if (setSwitch('o-flash', true)) did.push('وميض عند القطع · flash');
