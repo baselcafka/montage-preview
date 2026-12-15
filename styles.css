@@ -250,7 +250,7 @@ input[type=text]:focus{outline:none;border-color:var(--gold)}
 .short-row .s-name b{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;
   border-radius:50%;background:var(--accent);color:#12100E;font-size:11px;margin-inline-end:6px}
 .cmd{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
-.cmd input{flex:1 1 100%;min-width:0;padding:11px 12px;border-radius:11px;background:var(--surface2);
+.cmd input{flex:1 1 auto;min-width:0;padding:11px 12px;border-radius:11px;background:var(--surface2);
   border:1px solid var(--line2);color:var(--text);font:inherit;font-size:13px}
 .cmd button{flex:0 0 auto;padding:9px 14px;border-radius:10px;background:var(--accent);color:#12100E;
   border:0;font:inherit;font-size:13px;font-weight:600}
