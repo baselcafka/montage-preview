@@ -320,6 +320,7 @@ function renderJob(job) {
       + 'No clear speech there, so those parts have no subtitles.';
   }
   else if (job.warning === 'shaky_transcript') note = 'الترجمة تقريبية في الفيديو ده: الصوت مش واضح · Rough transcript: the audio was not clear.';
+  else if (job.warning === 'long_video') note = 'الفيديو طويل، والشورت ده أحسن جزء منه · Long video: this short is the best stretch of it.';
   else if (job.state === 'processing') note = 'الشغل بيكمل لوحده حتى لو قفلت الصفحة · Safe to close this page.';
   $('job-note').textContent = note;
   renderResult(job);
@@ -663,7 +664,7 @@ function wire() {
   lenLabel();
 }
 
-const BUILD = '56';
+const BUILD = '57';
 async function checkBuild() {
   // An open tab can be running a script from before a deploy, and then it shows
   // the last thing it saw. Make it prove it is current before rendering

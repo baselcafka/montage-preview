@@ -1,4 +1,4 @@
-const CACHE = 'montage-v12';
+const CACHE = 'montage-v13';
 const SHELL = ['./', 'index.html', 'styles.css', 'app.js', 'manifest.webmanifest', 'icon.svg'];
 
 self.addEventListener('install', (e) => {
