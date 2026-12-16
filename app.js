@@ -495,6 +495,45 @@ function parseCommand(text) {
   }
   return did;
 }
+const PRESETS = {
+  reels: { parts: '3', len: '30', speed: '1.25', flash: true, music: true, translate: false },
+  story: { parts: '1', len: '60', speed: '1', flash: false, music: true, translate: true },
+  pop: { parts: '1', len: '30', speed: '1', popout: true, music: true },
+  pixel: { parts: '1', len: '30', speed: '1', bg: 'pixel' },
+};
+function applyPreset(name) {
+  const p = PRESETS[name];
+  if (!p) return [];
+  const done = [];
+  if (p.parts) { clickSeg('parts-chips', 'parts', p.parts); done.push(p.parts + ' shorts'); }
+  if (p.len) { clickSeg('len-chips', 'len', p.len); done.push(p.len + 's'); }
+  if (p.speed) { clickSeg('speed-chips', 'speed', p.speed); done.push(p.speed + 'x'); }
+  if (p.bg) { clickSeg('bg-chips', 'bg', p.bg); done.push(p.bg); }
+  if (p.flash !== undefined) setSwitch('o-flash', p.flash);
+  if (p.music !== undefined) setSwitch('o-music', p.music);
+  if (p.translate !== undefined) setSwitch('o-translate', p.translate);
+  if (p.popout !== undefined) setSwitch('o-popout', p.popout);
+  return done;
+}
+function wireTemplates() {
+  const box = $('tmpl-chips');
+  if (!box) return;
+  box.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-tmpl]');
+    if (!b) return;
+    const done = applyPreset(b.dataset.tmpl);
+    const out = $('cmd-out');
+    if (out) {
+      out.hidden = false;
+      out.innerHTML = 'القالب اتظبط: <b>' + done.join(' · ') + '</b>';
+    }
+    const opts = $('opts');
+    if (opts && opts.classList.contains('hidden')) {
+      const tgl = $('opts-toggle');
+      if (tgl) tgl.click();
+    }
+  });
+}
 function wireCommand() {
   const input = $('cmd-in');
   const go = $('cmd-go');
@@ -527,6 +566,7 @@ function wire() {
   });
   $('file').onchange = onPick;
   wireCommand();
+  wireTemplates();
   $('refresh').onclick = refresh;
   $('opts-toggle').onclick = () => {
     const o = $('opts');
