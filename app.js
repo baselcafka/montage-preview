@@ -90,6 +90,7 @@ function paintAuth() {
   const f = $('file');
   f.disabled = !on;
   f.style.pointerEvents = on ? 'auto' : 'none';
+  paintSteps();
 }
 
 /* ---------------- options ---------------- */
@@ -217,12 +218,34 @@ function resultHtml(entry) {
     <p class="hint">${ago(entry.finished)}</p>`;
 }
 function emptyHtml() {
+  // Say what the step he is actually on looks like, not a button that is not there.
+  if (!state.token) {
+    return `<div class="empty">
+    <div class="e-ico">&#128279;</div>
+    <b>الخطوة الأولى: اربط درايف</b>
+    <small>اضغط «اربط درايف» فوق، ووافق على حسابك مرة واحدة بس.<br>Step 1 — tap Connect Drive above and allow it once.</small>
+  </div>`;
+  }
   return `<div class="empty">
-    <div class="e-ico">🎬</div>
-    <b>لسه مفيش فيديو</b>
-    <small>اضغط «ارفع فيديو» فوق واختار فيديو من موبايلك.<br>No videos yet — tap Upload and pick one.</small>
+    <div class="e-ico">&#127916;</div>
+    <b>مفيش فيديو لسه</b>
+    <small>اضغط «ارفع فيديو» فوق واختار فيديو من موبايلك.<br>Step 2 — tap Upload a video above and pick one.</small>
   </div>`;
 }
+
+function paintSteps() {
+  const box = document.getElementById('steps');
+  if (!box) return;
+  const connected = !!state.token;
+  const busy = !!(state.job && state.job.state && state.job.state !== 'idle');
+  const cur = !connected ? 1 : (busy ? 3 : 2);
+  [...box.querySelectorAll('li')].forEach((li) => {
+    const n = Number(li.dataset.step);
+    li.classList.toggle('on', n === cur);
+    li.classList.toggle('done', n < cur);
+  });
+}
+
 async function driveThumb(id, w) {
   try {
     const r = await fetch(`https://www.googleapis.com/drive/v3/files/${id}?fields=thumbnailLink`,
@@ -307,6 +330,7 @@ function renderResult(job) {
   }
 }
 function renderJob(job) {
+  paintSteps();
   if (!job || job.source !== 'inbox') {
     // Only a job that came out of his own inbox is his. A test run writes its
     // own status file, and anything without a source is treated as a test, so
@@ -382,6 +406,7 @@ async function refresh() {
     } catch (e) { /* offline */ }
   }
   if (job) renderJob(job);
+  paintSteps();
 }
 
 /* ---------------- upload ---------------- */
@@ -672,7 +697,7 @@ function wire() {
   lenLabel();
 }
 
-const BUILD = '59';
+const BUILD = '60';
 function showStaleBanner() {
   if (document.getElementById('stale-bar')) return;
   const d = document.createElement('div');

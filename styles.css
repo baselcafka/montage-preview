@@ -49,12 +49,12 @@ body{
   color:var(--gold-l);font-weight:800;font-size:17px;line-height:1}
 .names{display:flex;flex-direction:column;line-height:1.05}
 .names b{font-size:15.5px;font-weight:800}
-.names small{font-family:'Jantem Latin',sans-serif;font-size:8.5px;letter-spacing:.2em;color:var(--dim)}
+.names small{font-family:'Jantem Latin',sans-serif;font-size:10.5px;letter-spacing:.18em;color:var(--muted)}
 .bar-right{display:flex;align-items:center;gap:8px}
-.icon-btn{width:34px;height:34px;border-radius:11px;background:var(--surface3);color:var(--text);
+.icon-btn{width:44px;height:44px;border-radius:11px;background:var(--surface3);color:var(--text);
   border:1px solid var(--line2);font-size:15px;line-height:1;cursor:pointer}
 
-.live{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;
   padding:5px 10px;border-radius:99px;border:1px solid var(--line2);color:var(--muted);
   background:var(--surface3);white-space:nowrap}
 .live i{width:6px;height:6px;border-radius:99px;background:currentColor;flex:0 0 auto}
@@ -73,7 +73,7 @@ body{
 .ct span{font-family:'Jantem Latin',sans-serif;font-size:9.5px;letter-spacing:.14em;color:var(--dim);margin-inline-start:6px}
 .ghost{background:var(--surface3);color:var(--text);border:1px solid var(--line2);border-radius:10px;
   padding:7px 11px;font-family:inherit;font-weight:700;font-size:12px;cursor:pointer}
-.ghost.tiny{padding:5px 9px;font-size:11px}
+.ghost.tiny{padding:0 14px;min-height:44px;font-size:12.5px;display:inline-flex;align-items:center}
 .ghost:active{background:var(--surface2)}
 .mono{font-family:'Jantem Latin',monospace;font-variant-numeric:tabular-nums}
 
@@ -116,7 +116,7 @@ body{
   padding:11px 2px 2px;border:0;border-top:1px solid var(--line);background:none;
   color:var(--text);font-family:inherit;font-weight:800;font-size:13.5px;cursor:pointer;
 }
-.disclosure small{font-family:'Jantem Latin',sans-serif;font-size:9.5px;letter-spacing:.12em;
+.disclosure small{font-family:'Jantem Latin',sans-serif;font-size:11px;letter-spacing:.1em;color:var(--muted);
   color:var(--dim);margin-inline-start:6px;font-weight:700}
 .chev{color:var(--gold-l);font-size:12px;transition:transform .2s ease}
 .chev.up{transform:rotate(180deg)}
@@ -252,10 +252,10 @@ input[type=text]:focus{outline:none;border-color:var(--gold)}
 .tmpl{display:flex;flex-direction:column;gap:6px;margin:0 0 10px}
 .tmpl .tmpl-t{font-size:11px;color:var(--muted)}
 .tmpl .seg button{font-size:12px;padding:8px 10px}
-.cmd{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
-.cmd input{flex:1 1 auto;min-width:0;padding:11px 12px;border-radius:11px;background:var(--surface2);
+.cmd{display:grid;grid-template-columns:1fr auto;gap:8px;margin:0 0 10px;align-items:stretch}
+.cmd input{min-width:0;min-height:46px;padding:11px 12px;border-radius:11px;background:var(--surface2);
   border:1px solid var(--line2);color:var(--text);font:inherit;font-size:13px}
-.cmd button{flex:0 0 auto;padding:9px 14px;border-radius:10px;background:linear-gradient(180deg,var(--gold-l),var(--gold));color:#171204;
+.cmd button{min-height:46px;padding:0 16px;font-size:13.5px;border-radius:10px;background:linear-gradient(180deg,var(--gold-l),var(--gold));color:#171204;
   border:0;font:inherit;font-size:13px;font-weight:600}
 .cmd-out{flex:1 1 100%;font-size:12px;color:var(--muted);line-height:1.5}
 .cmd-out b{color:var(--text);font-weight:600}
@@ -264,3 +264,24 @@ input[type=text]:focus{outline:none;border-color:var(--gold)}
 .short-row .s-links{display:flex;gap:6px;flex:0 0 auto}
 .short-row .s-links a{font-size:12px;padding:6px 10px;border-radius:8px;background:var(--surface2);
   border:1px solid var(--line2);color:var(--text);text-decoration:none}
+
+/* presets read as buttons, and the chosen one reads as chosen */
+#tmpl-chips{gap:8px}
+#tmpl-chips button{min-height:56px;justify-content:center;padding:8px 6px;font-size:13.5px;
+  border:1px solid var(--line2);background:var(--surface2);border-radius:12px;color:var(--text)}
+#tmpl-chips button small{display:none}
+#tmpl-chips button.on{border-color:var(--gold-l);background:rgba(201,162,39,.22);color:var(--gold-l);
+  box-shadow:inset 0 0 0 1px var(--gold-l)}
+.tmpl-t{font-size:12px}
+
+/* three steps, scannable at 390 px */
+.steps{list-style:none;display:flex;gap:6px;margin:10px 0 2px;padding:0}
+.steps li{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;
+  padding:8px 4px;border-radius:11px;border:1px solid transparent;background:var(--surface2);
+  font-size:12.5px;line-height:1.25;text-align:center;color:var(--muted)}
+.steps li b{font-size:12px;opacity:.8}
+.steps li small{font-family:'Jantem Latin',sans-serif;font-size:10.5px;letter-spacing:.02em;color:var(--muted)}
+.steps li.on{border-color:var(--gold-l);background:rgba(201,162,39,.16);color:var(--gold-l)}
+.steps li.on small{color:var(--gold-l);opacity:.9}
+.steps li.done{color:var(--ok);border-color:rgba(79,191,139,.4)}
+.steps li.done small{color:var(--ok);opacity:.85}
