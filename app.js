@@ -740,12 +740,6 @@ setInterval(tick, 1000);
 
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((reg) => {
-    reg.addEventListener('updatefound', () => {
-      const w = reg.installing;
-      if (w) w.addEventListener('statechange', () => {
-        if (w.state === 'installed' && navigator.serviceWorker.controller) showStaleBanner();
-      });
-    });
     reg.update().catch(() => {});
   }).catch(() => {});
 }
