@@ -286,3 +286,9 @@ input[type=text]:focus{outline:none;border-color:var(--gold)}
 .steps li.on small{color:var(--gold-l);opacity:.9}
 .steps li.done{color:var(--ok);border-color:rgba(79,191,139,.4)}
 .steps li.done small{color:var(--ok);opacity:.85}
+
+/* Apply belongs to the field: field keeps the full width, button sits under it */
+.cmd{display:block;margin:0 0 10px}
+.cmd input{width:100%;min-height:48px;padding:12px 13px;font-size:13.5px}
+.cmd button{width:100%;min-height:46px;margin-top:8px;padding:0 16px;font-size:13.5px;border-radius:11px}
+.cmd-out{margin-top:8px}
