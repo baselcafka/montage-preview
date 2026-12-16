@@ -298,6 +298,12 @@ function renderResult(job) {
   }
 }
 function renderJob(job) {
+  if (!job || job.source !== 'inbox') {
+    // Only a job that came out of his own inbox is his. A test run writes its
+    // own status file, and anything without a source is treated as a test, so
+    // his page shows the empty state instead of someone else's video.
+    job = { state: 'idle' };
+  }
   state.job = job;
   setPill($('state'), $('state-txt'), job.state);
   setPill($('live'), $('live-txt'), job.state);
