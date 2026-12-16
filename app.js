@@ -3,6 +3,7 @@ const INBOX = '1SibrTfuP4EFpgAWsQuH15kocxBBTGQLU';
 const OUTBOX = '1Uy7ZEjI6115Q_Vfh8DoRGal4mcdJ29Vn';
 const STATUS_NAME = 'jantem-status.json';
 const STATUS_FALLBACK = 'https://raw.githubusercontent.com/baselcafka/montage/status/status.json';
+const STATUS_API = 'https://api.github.com/repos/baselcafka/montage/contents/status.json?ref=status';
 const TOKEN_KEY = 'jantem_token';
 
 const STEPS = [
@@ -350,6 +351,20 @@ async function refresh() {
   if (state.token) {
     try { job = await driveStatus(state.token); }
     catch (e) { if (e && e.message === 'token') clearToken(); }
+  }
+  if (!job) {
+    // The raw file sits behind a CDN that can serve a copy minutes old, and a
+    // stale copy is exactly how his page would show a video that is not his.
+    // The contents API is never cached, so ask it first and fall back to raw.
+    try {
+      const a = await fetch(STATUS_API + '?t=' + Date.now(), { cache: 'no-store' });
+      if (a.ok) {
+        const j = await a.json();
+        const txt = atob((j.content || '').replace(/\s/g, ''));
+        const bytes = Uint8Array.from(txt, (ch) => ch.charCodeAt(0));
+        job = JSON.parse(new TextDecoder().decode(bytes));
+      }
+    } catch (e) { /* fall through to the raw file */ }
   }
   if (!job) {
     try {
