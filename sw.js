@@ -1,4 +1,4 @@
-const CACHE = 'montage-v14';
+const CACHE = 'montage-v15';
 const SHELL = ['./', 'index.html', 'styles.css', 'app.js', 'manifest.webmanifest', 'icon.svg'];
 
 self.addEventListener('install', (e) => {
@@ -17,7 +17,7 @@ self.addEventListener('fetch', (e) => {
   const isDoc = e.request.mode === 'navigate' || url.pathname.endsWith('/') ||
     url.pathname.endsWith('index.html');
   e.respondWith(
-    fetch(e.request, isDoc ? { cache: 'no-store' } : undefined)
+    fetch(e.request, { cache: 'no-store' })
       .then((r) => {
         const copy = r.clone();
         caches.open(CACHE).then((c) => c.put(e.request, copy)).catch(() => {});

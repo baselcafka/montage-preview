@@ -672,23 +672,36 @@ function wire() {
   lenLabel();
 }
 
-const BUILD = '58';
+const BUILD = '59';
+function showStaleBanner() {
+  if (document.getElementById('stale-bar')) return;
+  const d = document.createElement('div');
+  d.id = 'stale-bar';
+  d.setAttribute('role', 'status');
+  d.innerHTML = '<span><b>نسخة جديدة</b> · New version ready</span>' +
+    '<a id="stale-reload" href="#">حدّث · Reload</a>';
+  d.style.cssText = 'position:sticky;top:0;z-index:99;display:flex;flex-wrap:wrap;gap:10px;' +
+    'align-items:center;justify-content:center;min-height:44px;padding:10px 14px;' +
+    'font:600 13px/1.4 system-ui,-apple-system,sans-serif;background:#efcf74;color:#171204;';
+  const a = d.querySelector('#stale-reload');
+  a.style.cssText = 'min-height:44px;display:inline-flex;align-items:center;padding:0 12px;' +
+    'border-radius:10px;background:#171204;color:#efcf74;text-decoration:none;font-weight:700;';
+  a.onclick = (e) => { e.preventDefault(); location.reload(); };
+  document.body.prepend(d);
+}
+
 async function checkBuild() {
-  // An open tab can be running a script from before a deploy, and then it shows
-  // the last thing it saw. Make it prove it is current before rendering
-  // anything, and show the empty state when it cannot.
+  // A tab can be running a script from before a deploy. Say so where he can see
+  // it instead of reloading under him, and never blank a page that still works.
   try {
     const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' });
-    if (!r.ok) return false;
+    if (!r.ok) return true;
     const v = await r.json();
-    if (!v || !v.build) return false;
+    if (!v || !v.build) return true;
     if (String(v.build) === BUILD) return true;
-    if (!sessionStorage.getItem('montage-reloaded')) {
-      sessionStorage.setItem('montage-reloaded', '1');
-      location.reload();
-    }
-    return false;
-  } catch (e) { return false; }
+    showStaleBanner();
+    return true;
+  } catch (e) { return true; }
 }
 
 state.token = loadToken();
@@ -700,7 +713,18 @@ checkBuild().then((fresh) => {
 });
 setInterval(tick, 1000);
 
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((reg) => {
+    if (reg.waiting) showStaleBanner();
+    reg.addEventListener('updatefound', () => {
+      const w = reg.installing;
+      if (w) w.addEventListener('statechange', () => {
+        if (w.state === 'installed' && navigator.serviceWorker.controller) showStaleBanner();
+      });
+    });
+    reg.update().catch(() => {});
+  }).catch(() => {});
+}
 let deferred = null;
 window.addEventListener('beforeinstallprompt', (e) => {
   e.preventDefault(); deferred = e; $('install').hidden = false;
