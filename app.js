@@ -500,10 +500,10 @@ function parseCommand(text) {
   return did;
 }
 const PRESETS = {
-  reels: { parts: '3', len: '30', speed: '1.25', flash: true, music: true, translate: false },
-  story: { parts: '1', len: '60', speed: '1', flash: false, music: true, translate: true },
-  pop: { parts: '1', len: '30', speed: '1', popout: true, music: true },
-  pixel: { parts: '1', len: '30', speed: '1', bg: 'pixel' },
+  reels: { parts: '3', len: '30', speed: '1.25', flash: true, music: true, translate: false, ramp: false },
+  story: { parts: '1', len: '60', speed: '1', flash: false, music: true, translate: true, ramp: false },
+  pop: { parts: '1', len: '30', speed: '1', popout: true, music: true, ramp: false },
+  pixel: { parts: '1', len: '30', speed: '1', bg: 'pixel', ramp: false },
 };
 function applyPreset(name) {
   const p = PRESETS[name];
@@ -517,6 +517,7 @@ function applyPreset(name) {
   if (p.music !== undefined) setSwitch('o-music', p.music);
   if (p.translate !== undefined) setSwitch('o-translate', p.translate);
   if (p.popout !== undefined) setSwitch('o-popout', p.popout);
+  if (p.ramp !== undefined) setSwitch('o-ramp', p.ramp);
   return done;
 }
 function wireTemplates() {
