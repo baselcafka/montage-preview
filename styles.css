@@ -257,7 +257,8 @@ input[type=text]:focus{outline:none;border-color:var(--gold)}
   border:1px solid var(--line2);color:var(--text);font:inherit;font-size:13px}
 .cmd button{min-height:46px;padding:0 16px;font-size:13.5px;border-radius:10px;background:linear-gradient(180deg,var(--gold-l),var(--gold));color:#171204;
   border:0;font:inherit;font-size:13px;font-weight:600}
-.cmd-out{flex:1 1 100%;font-size:12px;color:var(--muted);line-height:1.5}
+.cmd-out[hidden]{display:none}
+.cmd-out{grid-column:1/-1;font-size:12px;color:var(--muted);line-height:1.5}
 .cmd-out b{color:var(--text);font-weight:600}
 .short-row .s-thumb{width:52px;height:52px;border-radius:9px;object-fit:cover;flex:0 0 auto;
   background:var(--surface2);border:1px solid var(--line)}
