@@ -257,7 +257,17 @@ async function loadPreview(file) {
 function renderResult(job) {
   const box = $('result');
   const entry = job.last || (job.state === 'done' && job.files ? job : null);
-  box.innerHTML = entry && (entry.files || []).length ? resultHtml(entry) : emptyHtml();
+  if (!entry && job.state === 'processing') {
+    // the public status carries no file names or links, so a running job shows
+    // a neutral line instead of claiming there is nothing yet
+    box.innerHTML = `<div class="empty">
+    <div class="e-ico">⏳</div>
+    <b>شغال على الفيديو</b>
+    <small>النتيجة بتظهر هنا لما تخلص.<br>Working on your video — the result shows up here when it is done.</small>
+  </div>`;
+  } else {
+    box.innerHTML = entry && (entry.files || []).length ? resultHtml(entry) : emptyHtml();
+  }
   if (entry && (entry.files || []).length) {
     const t = (entry.files || []).find((f) => f.kind === 'thumb') ||
               (entry.files || []).find((f) => f.kind === 'video');
