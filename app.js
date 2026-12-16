@@ -106,6 +106,7 @@ function options() {
     ramp: $('o-ramp') ? $('o-ramp').checked : false,
     broll: $('o-broll') ? $('o-broll').checked : false,
     broll_q: $('o-broll-q') ? $('o-broll-q').value.trim() : '',
+    sfx: $('o-sfx') ? $('o-sfx').checked : false,
     speed: Number(state.speed) || 1,
     max_seconds: state.len,
     format: state.format,
@@ -476,7 +477,10 @@ function parseCommand(text) {
   if (/امم|filler|تمتمه/.test(t)) {
     if (setSwitch('o-fillers', true)) did.push('الكلام المحشو · fillers');
   }
-  if (/تنقيه|صوت|audio|clean/.test(t) && !/بدون صوت|no audio/.test(t)) {
+  if (/مؤثر|ووش|whoosh|sfx|sound effect/.test(t)) {
+    if (setSwitch('o-sfx', true)) did.push('مؤثر على القطع · sound on cuts');
+  }
+  if (/تنقيه|صوت|audio|clean/.test(t) && !/بدون صوت|no audio/.test(t) && !/مؤثر|ووش|whoosh|sfx/.test(t)) {
     if (clickSeg('audio-chips', 'audio', 'strong')) did.push('تنقية الصوت · clean audio');
   }
   if (/اسرع|faster|سرعه|speed|سريع/.test(t) && !/متدرج|رامب|ramp/.test(t)) {
