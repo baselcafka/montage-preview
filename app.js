@@ -158,6 +158,13 @@ function statChips(entry) {
   if (entry.captions) out.push(`<span class="stat">ترجمة <b>${entry.captions}</b></span>`);
   if (entry.elapsed) out.push(`<span class="stat"><b>${Math.round(entry.elapsed)}</b>ث معالجة</span>`);
   if (entry.frame) out.push(`<span class="stat"><b>${entry.frame.width}×${entry.frame.height}</b></span>`);
+  // the transcript is Arabic by default; say so when whisper heard another language
+  const lang = entry.language && entry.language.code;
+  if (lang && lang !== 'ar') {
+    const names = { en: 'إنجليزي', ru: 'روسي', fr: 'فرنسي', es: 'إسباني', de: 'ألماني',
+      tr: 'تركي', hi: 'هندي', ko: 'كوري', ja: 'ياباني', it: 'إيطالي', pt: 'برتغالي' };
+    out.push(`<span class="stat">الترجمة <b>${names[lang] || lang}</b> · ${String(lang).toUpperCase()}</span>`);
+  }
   const cred = entry.broll && entry.broll.credit
     ? `<p class="hint">صورة القطع: ${entry.broll.credit}</p>` : '';
   return (out.length ? `<div class="stats">${out.join('')}</div>` : '') + cred;
