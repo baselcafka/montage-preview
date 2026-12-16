@@ -1,4 +1,8 @@
 const SCOPE = 'https://www.googleapis.com/auth/drive';
+// The OAuth client for this origin (baselcafka.github.io). It has to sit here in
+// the open, because a static page has nowhere else to keep it. If it is ever
+// empty the page says so out loud instead of leaving a dead button.
+const CLIENT_ID = '928720161032-suebu2r353m8ickd35l5pgokij4icoue.apps.googleusercontent.com';
 const INBOX = '1SibrTfuP4EFpgAWsQuH15kocxBBTGQLU';
 const OUTBOX = '1Uy7ZEjI6115Q_Vfh8DoRGal4mcdJ29Vn';
 const STATUS_NAME = 'jantem-status.json';
@@ -51,6 +55,10 @@ function notice(msg) {
   if (h) h.textContent = msg;
 }
 function connect() {
+  if (!CLIENT_ID) {
+    notice('إعدادات الربط ناقصة · Sign-in is not configured on this page');
+    return;
+  }
   if (!tokenClient && window.google && google.accounts && google.accounts.oauth2) {
     tokenClient = google.accounts.oauth2.initTokenClient({
       client_id: CLIENT_ID,
@@ -664,7 +672,7 @@ function wire() {
   lenLabel();
 }
 
-const BUILD = '57';
+const BUILD = '58';
 async function checkBuild() {
   // An open tab can be running a script from before a deploy, and then it shows
   // the last thing it saw. Make it prove it is current before rendering
