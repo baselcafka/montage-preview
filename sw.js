@@ -1,4 +1,4 @@
-const CACHE = 'montage-v11';
+const CACHE = 'montage-v12';
 const SHELL = ['./', 'index.html', 'styles.css', 'app.js', 'manifest.webmanifest', 'icon.svg'];
 
 self.addEventListener('install', (e) => {
@@ -12,6 +12,8 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== self.location.origin) return;
+  // the build stamp decides whether the page is allowed to render: never cache it
+  if (url.pathname.endsWith('version.json')) return;
   const isDoc = e.request.mode === 'navigate' || url.pathname.endsWith('/') ||
     url.pathname.endsWith('index.html');
   e.respondWith(

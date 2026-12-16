@@ -663,11 +663,32 @@ function wire() {
   lenLabel();
 }
 
+const BUILD = '56';
+async function checkBuild() {
+  // An open tab can be running a script from before a deploy, and then it shows
+  // the last thing it saw. Make it prove it is current before rendering
+  // anything, and show the empty state when it cannot.
+  try {
+    const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) return false;
+    const v = await r.json();
+    if (!v || !v.build) return false;
+    if (String(v.build) === BUILD) return true;
+    if (!sessionStorage.getItem('montage-reloaded')) {
+      sessionStorage.setItem('montage-reloaded', '1');
+      location.reload();
+    }
+    return false;
+  } catch (e) { return false; }
+}
+
 state.token = loadToken();
 wire();
 paintAuth();
-refresh();
-setInterval(refresh, 12000);
+checkBuild().then((fresh) => {
+  if (fresh) { refresh(); setInterval(refresh, 12000); }
+  else { renderJob({ state: 'idle' }); }
+});
 setInterval(tick, 1000);
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
