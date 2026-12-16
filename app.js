@@ -474,7 +474,7 @@ function parseCommand(text) {
   if (/تنقيه|صوت|audio|clean/.test(t) && !/بدون صوت|no audio/.test(t)) {
     if (clickSeg('audio-chips', 'audio', 'strong')) did.push('تنقية الصوت · clean audio');
   }
-  if (/اسرع|faster|سرعه|speed|سريع/.test(t)) {
+  if (/اسرع|faster|سرعه|speed|سريع/.test(t) && !/متدرج|رامب|ramp/.test(t)) {
     const m = t.match(/(1\.25|1\.5)/);
     const sp = m ? m[1] : '1.5';
     if (clickSeg('speed-chips', 'speed', sp)) did.push('سرعة ' + sp + '× · speed');
