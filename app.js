@@ -313,6 +313,12 @@ function renderJob(job) {
   let note = '';
   if (job.state === 'error') note = job.message || 'حصل خطأ أثناء المعالجة · Processing failed.';
   else if (job.warning === 'no_transcript') note = 'خلص من غير ترجمة: التفريغ فشل على الفيديو ده · Finished without subtitles.';
+  else if (job.warning === 'no_captions') {
+    const q = (job.quiet_parts || []).filter(Boolean);
+    note = (q.length ? `الأجزاء ${q.join('، ')} من غير ترجمة: مفيش كلام واضح فيها · ` : 'من غير ترجمة: مفيش كلام واضح · ')
+      + 'No clear speech there, so those parts have no subtitles.';
+  }
+  else if (job.warning === 'shaky_transcript') note = 'الترجمة تقريبية في الفيديو ده: الصوت مش واضح · Rough transcript: the audio was not clear.';
   else if (job.state === 'processing') note = 'الشغل بيكمل لوحده حتى لو قفلت الصفحة · Safe to close this page.';
   $('job-note').textContent = note;
   renderResult(job);
