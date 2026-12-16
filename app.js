@@ -697,7 +697,7 @@ function wire() {
   lenLabel();
 }
 
-const BUILD = '61';
+const BUILD = '62';
 function showStaleBanner() {
   if (document.getElementById('stale-bar')) return;
   const d = document.createElement('div');
