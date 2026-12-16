@@ -2,7 +2,7 @@ const SCOPE = 'https://www.googleapis.com/auth/drive';
 const INBOX = '1SibrTfuP4EFpgAWsQuH15kocxBBTGQLU';
 const OUTBOX = '1Uy7ZEjI6115Q_Vfh8DoRGal4mcdJ29Vn';
 const STATUS_NAME = 'jantem-status.json';
-const STATUS_FALLBACK = 'https://raw.githubusercontent.com/baselcafka/montage/status/status.json';
+const STATUS_FALLBACK = 'https://raw.githubusercontent.com/baselcafka/jantem/status/status.json';
 const TOKEN_KEY = 'jantem_token';
 
 const STEPS = [
